@@ -90,7 +90,7 @@
 
     .division-tabs {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(9, 1fr);
       gap: 8px;
     }
 
@@ -100,7 +100,7 @@
       background-color: #fafafa;
       color: var(--text-main);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -127,6 +127,42 @@
       background-color: var(--liga-black);
       color: var(--liga-orange);
       border-color: var(--liga-black);
+    }
+
+    .tab-btn.oro-tab {
+      background-color: #fefce8;
+      border-color: #fde047;
+      color: #854d0e;
+    }
+
+    .tab-btn.oro-tab:hover {
+      background-color: #fef9c3;
+      border-color: #eab308;
+    }
+
+    .tab-btn.oro-tab.active {
+      background-color: #ca8a04;
+      color: #ffffff;
+      border-color: #a16207;
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.35);
+    }
+
+    .tab-btn.plata-tab {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .tab-btn.plata-tab:hover {
+      background-color: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .tab-btn.plata-tab.active {
+      background-color: #475569;
+      color: #ffffff;
+      border-color: #334155;
+      box-shadow: 0 2px 6px rgba(71, 85, 105, 0.35);
     }
 
     .sub-tabs {
@@ -297,8 +333,8 @@
       color: var(--text-muted);
     }
 
-    @media (max-width: 900px) {
-      .division-tabs { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 1024px) {
+      .division-tabs { grid-template-columns: repeat(5, 1fr); }
     }
 
     @media (max-width: 640px) {
@@ -310,7 +346,7 @@
       .header-crest { width: 52px; }
       header h1 { font-size: 1.18rem; }
       header p { font-size: 0.8rem; }
-      .division-tabs { grid-template-columns: repeat(2, 1fr); }
+      .division-tabs { grid-template-columns: repeat(3, 1fr); }
       .board-card { padding: 8px; }
     }
   </style>
@@ -327,7 +363,7 @@
 
     <section class="controls-panel">
       <div>
-        <div class="btn-group-label">1. Seleccioná la Categoría o Vista General</div>
+        <div class="btn-group-label">1. Seleccioná la Categoría, Tabla General o Copa</div>
         <div class="division-tabs" id="divisionTabs">
           <button class="tab-btn active" data-div="sub17">Sub 17</button>
           <button class="tab-btn" data-div="sub15">Sub 15</button>
@@ -335,12 +371,14 @@
           <button class="tab-btn" data-div="sub11">Sub 11</button>
           <button class="tab-btn" data-div="sub9">Sub 9</button>
           <button class="tab-btn" data-div="sub7">Sub 7</button>
-          <button class="tab-btn general-tab" data-div="generalCruces">General y Cruces</button>
+          <button class="tab-btn general-tab" data-div="generalCruces">General y Cuadros</button>
+          <button class="tab-btn oro-tab" data-div="copaOro">Copa de Oro</button>
+          <button class="tab-btn plata-tab" data-div="copaPlata">Copa de Plata</button>
         </div>
       </div>
 
       <div>
-        <div class="btn-group-label">2. Seleccioná Zona, Tabla o Llaves</div>
+        <div class="btn-group-label">2. Seleccioná Zona, Instancia o Llaves</div>
         <div class="sub-tabs" id="subTabs"></div>
       </div>
     </section>
@@ -389,152 +427,4 @@
       ],
       sub15: [
         { label: "Tabla Zona A", sheet: "Zona A - Sub 15", range: "A3:K17", width: 1080, height: 520 },
-        { label: "Tabla Zona B", sheet: "Zona B - Sub 15", range: "A3:K17", width: 1080, height: 520 }
-      ],
-      sub13: [
-        { label: "Tabla Zona A", sheet: "Zona A - Sub 13", range: "A3:K17", width: 1080, height: 520 },
-        { label: "Tabla Zona B", sheet: "Zona B - Sub 13", range: "A3:K17", width: 1080, height: 520 }
-      ],
-      sub11: [
-        { label: "Tabla Zona A", sheet: "Zona A - Sub 11", range: "A3:K17", width: 1080, height: 520 },
-        { label: "Tabla Zona B", sheet: "Zona B - Sub 11", range: "A3:K17", width: 1080, height: 520 }
-      ],
-      sub9: [
-        { label: "Tabla Zona A", sheet: "Zona A - Sub 9", range: "A3:K17", width: 1080, height: 520 },
-        { label: "Tabla Zona B", sheet: "Zona B - Sub 9", range: "A3:K17", width: 1080, height: 520 }
-      ],
-      sub7: [
-        { label: "Tabla Zona A", sheet: "Zona A - Sub 7", range: "A3:K17", width: 1080, height: 520 },
-        { label: "Tabla Zona B", sheet: "Zona B - Sub 7", range: "A3:K17", width: 1080, height: 520 }
-      ],
-      generalCruces: [
-        { label: "Tabla General", sheet: "TABLA GENERAL", range: "B3:M32", width: 1180, height: 980 },
-        { label: "Play-Offs Copa de Oro", sheet: "PLAY OFFS COPA DE ORO", range: "A3:P21", width: 1380, height: 680 },
-        { label: "Play-Offs Copa de Plata", sheet: "PLAY OFFS COPA DE PLATA", range: "A3:V16", width: 1620, height: 560 }
-      ]
-    };
-
-    const DIVISION_NAMES = {
-      sub17: "Sub 17",
-      sub15: "Sub 15",
-      sub13: "Sub 13",
-      sub11: "Sub 11",
-      sub9: "Sub 9",
-      sub7: "Sub 7",
-      generalCruces: "Tabla General y Cruces"
-    };
-
-    const divisionTabs = document.getElementById("divisionTabs");
-    const subTabs = document.getElementById("subTabs");
-    const tableWrapper = document.getElementById("tableWrapper");
-    const scaleBox = document.getElementById("scaleBox");
-    const currentViewTitle = document.getElementById("currentViewTitle");
-    const zoomToggleBtn = document.getElementById("zoomToggleBtn");
-    const pdfDownloadBtn = document.getElementById("pdfDownloadBtn");
-    const crestLoader = document.getElementById("crestLoader");
-
-    let currentDiv = "sub17";
-    let currentIndex = 0;
-    let fitToScreen = window.innerWidth > 768;
-    let loaderTimer = null;
-    let currentPrintUrl = "";
-
-    function showLoader() {
-      crestLoader.classList.remove("hidden");
-      clearTimeout(loaderTimer);
-      loaderTimer = setTimeout(() => {
-        crestLoader.classList.add("hidden");
-      }, 6000);
-    }
-
-    function hideLoader() {
-      clearTimeout(loaderTimer);
-      crestLoader.classList.add("hidden");
-    }
-
-    function applyResponsiveScale() {
-      const item = DATA_VIEWS[currentDiv][currentIndex];
-      const availableWidth = tableWrapper.clientWidth;
-      const excelFrame = document.getElementById("excelFrame");
-      if (!excelFrame) return;
-
-      excelFrame.style.width = item.width + "px";
-      excelFrame.style.height = item.height + "px";
-
-      if (fitToScreen && availableWidth < item.width) {
-        const scale = availableWidth / item.width;
-        excelFrame.style.transform = `scale(${scale})`;
-        scaleBox.style.width = availableWidth + "px";
-        scaleBox.style.height = Math.ceil(item.height * scale) + "px";
-        zoomToggleBtn.textContent = "Ampliar (100%)";
-      } else {
-        excelFrame.style.transform = "none";
-        scaleBox.style.width = item.width + "px";
-        scaleBox.style.height = item.height + "px";
-        zoomToggleBtn.textContent = availableWidth < item.width ? "Ajustar a pantalla" : "Vista completa";
-      }
-    }
-
-    function loadSheet(divKey, index) {
-      currentDiv = divKey;
-      currentIndex = index;
-      const item = DATA_VIEWS[divKey][index];
-
-      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.div === divKey));
-      document.querySelectorAll(".sub-btn").forEach((btn, idx) => btn.classList.toggle("active", idx === index));
-
-      const titleText = `${DIVISION_NAMES[divKey]} — ${item.label}`;
-      currentViewTitle.textContent = titleText;
-      document.title = `${titleText} - Liga Rivadaviense`;
-
-      showLoader();
-      const encodedSheet = encodeURIComponent(item.sheet);
-      const baseItemUrl = `${BASE_URL}'${encodedSheet}'!${item.range}`;
-
-      scaleBox.innerHTML = "";
-      const newFrame = document.createElement("iframe");
-      newFrame.id = "excelFrame";
-      newFrame.setAttribute("scrolling", "no");
-      newFrame.addEventListener("load", hideLoader);
-      scaleBox.appendChild(newFrame);
-
-      applyResponsiveScale();
-
-      newFrame.src = `${baseItemUrl}${PARAMS_EMBED}`;
-      currentPrintUrl = `${baseItemUrl}${PARAMS_PRINT}`;
-    }
-
-    function renderSubButtons(divKey) {
-      subTabs.innerHTML = "";
-      DATA_VIEWS[divKey].forEach((view, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "sub-btn" + (idx === 0 ? " active" : "");
-        btn.textContent = view.label;
-        btn.addEventListener("click", () => loadSheet(divKey, idx));
-        subTabs.appendChild(btn);
-      });
-    }
-
-    divisionTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      renderSubButtons(btn.dataset.div);
-      loadSheet(btn.dataset.div, 0);
-    });
-
-    zoomToggleBtn.addEventListener("click", () => {
-      fitToScreen = !fitToScreen;
-      applyResponsiveScale();
-    });
-
-    pdfDownloadBtn.addEventListener("click", () => {
-      window.open(currentPrintUrl, "_blank", "noopener,noreferrer");
-    });
-
-    window.addEventListener("resize", applyResponsiveScale);
-
-    renderSubButtons("sub17");
-    loadSheet("sub17", 0);
-  </script>
-</body>
-</html>
+        { label: "Tabla Zona B", sheet: "Zona B - Sub 15", range: "A3:K17", width:
